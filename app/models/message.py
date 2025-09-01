@@ -12,8 +12,7 @@ class MessageBase(Base):
     __tablename__ = "messages"
 
     message_id = Column(Integer, primary_key=True, index=True)
-    message = Column(String)
-    role = Column(Enum(RoleEnum))
-    user_id = Column(ForeignKey("users.user_id"))
+    message = Column(String, nullable=False)
+    role = Column(Enum(RoleEnum), nullable=False)
     chatroom_id = Column(ForeignKey("chatroom_metadata.chatroom_id"))
     created_at = Column(DateTime(timezone=True), server_default=func.now())
